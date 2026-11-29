@@ -20,7 +20,7 @@ def file_names(colony):
 def load_treated(colony):
     """Set of tags of the experimentally treated foragers."""
     tw = np.loadtxt(DATA / "treated_worker_list.txt", dtype=str, skiprows=1)  # colony, tag, survived
-    return {int(t) for c, t, _ in tw if c == colony.replace("colony", "")}
+    return {int(t) for c, t, _ in tw if int(c) == int(colony.replace("colony", ""))}
 
 
 def build_graph(colony, fname, treated):
