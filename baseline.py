@@ -5,7 +5,7 @@ from network_data import load_graphs
 
 DATA = Path("ant_data")
 colony = "colony276"
-colony_num = colony.replace("colony", "")
+colony_num = str(int(colony.replace("colony", "")))
 
 FILES = [("before", f"{colony}_pathogen_PreTreatment_TH-27_TD9_interactions_observed.txt"),
          ("after", f"{colony}_pathogen_PostTreatment_TH21_TD9_interactions_observed.txt")]
@@ -117,7 +117,7 @@ def degree_preserving_null(G, n_samples=250, seed=0):
     m = G.number_of_edges()
     for s in range(n_samples):
         H = nx.Graph(G)
-        nx.double_edge_swap(H, nswap=10 * m, max_tries=100 * m, seed=seed + s)
+        nx.double_edge_swap(H, nswap=10 * m, max_tries=1000 * m, seed=seed + s)
         yield H
 
 
